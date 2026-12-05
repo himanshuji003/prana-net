@@ -1,4 +1,6 @@
 const User = require("../models/User");
+const validate = require("../utils/validation")
+const bcrypt = require("bcrypt")
 
 // Create user
 exports.createUser = async (req, res) => {
@@ -67,3 +69,26 @@ exports.getUsers = async (req, res) => {
   const users = await User.find();
   res.json(users);
 };
+
+exports.login = async (req,res)=>{
+  try{
+    
+  }
+  catch(err){
+    res.status(500).json({ error: err.message });
+  }
+}
+
+exports.register = async (req,res)=>{
+  try{
+    validate(req.body);
+    const {name,email,role,password} = req.body;
+    req.body.password = await bcrypt.hash(password,10);
+
+    const user = await User.create(req.body);
+    res.status(201).json({message:"User created successfully"})
+  }
+  catch(err){
+    res.status(500).json({ error: err.message });
+  }
+}
