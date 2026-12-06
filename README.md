@@ -1,121 +1,52 @@
-# React + TypeScript + Vite
+# PRANA-NET | Environmental Monitoring Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+PRANA-NET brings environmental monitoring and civic issue reporting together through dedicated citizen, officer and official dashboards.
 
-Currently, two official plugins are available:
+## Architecture
+React + TypeScript + Vite frontend, Express REST API, MongoDB/Mongoose persistence, Redis integration, MapLibre maps and Tailwind CSS.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
+- Separate dashboards for citizens, officers and officials.
+- Sensor data and geographic visualization components.
+- Issue reporting and issue-update API modules.
+- Registration and login implementation using bcrypt and JWT.
+- API health endpoint reporting MongoDB connection status.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
-
-## Deploy To Netlify (Fast)
-
-This project is ready for Netlify deployment.
-
-### Current deploy config
-
-- Build command: `npm run build`
-- Publish directory: `dist`
-- SPA redirect: configured in `netlify.toml`
-
-### 1-minute Git-based deploy
-
-1. Push this project to GitHub/GitLab/Bitbucket.
-2. In Netlify, click `Add new site` -> `Import from Git`.
-3. Select this repository and your branch.
-4. Deploy (Netlify will use `netlify.toml` automatically).
-
-### Local pre-check before deploy
+## Getting started
 
 ```bash
+git clone https://github.com/himanshuji003/prana-net.git
+cd prana-net
 npm install
-npm run build
 ```
 
-If build succeeds, Netlify deploy should also succeed.
+Copy the root and backend .env.example files to .env in their respective directories. Configure VITE_API_URL, MONGO_URI, PORT, ALLOWED_ORIGINS, JWT_SECRET, REDIS_PASS and REDIS_PORT. The Redis host is currently configured in backend/config/redis.js; adapt it to your own instance if necessary.
 
-### Fastest repeat deploy workflow
-
-1. Commit code changes.
-2. Push to the connected branch.
-3. Netlify auto-builds and publishes.
-
-### Optional: Netlify CLI deploy
-
-Use this when you want to publish quickly without opening the Netlify UI.
-
+Run in separate terminals:
 ```bash
-npm install -g netlify-cli
-netlify login
-netlify init
-netlify deploy --prod --dir=dist
+npm start
+npm run dev
 ```
 
-### Notes
+## API overview
+| Path | Purpose |
+| --- | --- |
+| /health | Service and MongoDB health |
+| /api/test | Connectivity check |
+| /api/users | User operations |
+| /api/issues | Civic issues |
+| /api/updates | Issue updates |
+| /api/sensor | Sensor operations |
 
-- React Router refreshes work because `netlify.toml` includes `/* -> /index.html` redirect.
-- Keep `package-lock.json` committed for faster and more stable installs in CI.
+## Repository structure
+- src/pages: dashboards and landing page
+- src/components: shared UI and map components
+- backend: routes, controllers, models and configuration
+- netlify.toml / render.yaml: deployment configuration
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Development status
+The authentication and Redis integration are under development. A running MongoDB and Redis instance are required for backend startup. Production readiness and live sensor connectivity have not been verified.
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+## Author
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+[Himanshu Kushwaha](https://github.com/himanshuji003)
