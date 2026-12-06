@@ -2,6 +2,7 @@ const User = require("../models/User");
 const validate = require("../utils/validation")
 const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
+const redisClient = require("../config/redis")
 // Create user
 exports.createUser = async (req, res) => {
   try {
@@ -119,9 +120,17 @@ exports.login = async(req,res)=>{
 
 exports.logout = async(req,res)=>{
   try{
-
+    const {token} = req.cookies;
+    const payload = jwt.decode(token);
+    
+    await redisClient.set(`token:${token}`,payload.exp);
+     res.cookie("token",null,{expires:new Date(Date.now())});
+     res.send("Logged out successfully");
   }
   catch(err){
-    
+      res.status(503).send("Error"+err);
   }
 }
+
+
+
