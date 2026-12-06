@@ -1,7 +1,7 @@
 const User = require("../models/User");
 const validate = require("../utils/validation")
 const bcrypt = require("bcrypt")
-
+const jwt = require("jsonwebtoken")
 // Create user
 exports.createUser = async (req, res) => {
   try {
@@ -70,15 +70,6 @@ exports.getUsers = async (req, res) => {
   res.json(users);
 };
 
-exports.login = async (req,res)=>{
-  try{
-    
-  }
-  catch(err){
-    res.status(500).json({ error: err.message });
-  }
-}
-
 exports.register = async (req,res)=>{
   try{
     validate(req.body);
@@ -90,5 +81,47 @@ exports.register = async (req,res)=>{
   }
   catch(err){
     res.status(500).json({ error: err.message });
+  }
+}
+
+exports.login = async(req,res)=>{
+  try{
+    const {email,password} = req.body;
+
+    if(!email){
+          throw new Error("Invalid Email ID");
+    }
+
+    if(!password){
+          throw new Error("Invalid Password");
+    }
+
+    const user = await User.findOne({email});
+
+    if(!user){
+      return res.status(404).json({error:"User not found"})
+    }
+    
+    const isMatch = await bcrypt.compare(password,user.password);
+
+    if(!isMatch){
+        return res.status(401).json({error:"Invalid credentials"})
+    }
+    const token = jwt.sign({_id:user._id},process.env.JWT_SECRET,{expiresIn:"1h"});
+    res.cookie("token",token,{maxAge:60*60*1000});
+    res.status(200).json({message:"Login successful"});
+    
+  }
+  catch(err){
+    res.status(500).json({ error: err.message });
+  }
+}
+
+exports.logout = async(req,res)=>{
+  try{
+
+  }
+  catch(err){
+    
   }
 }
